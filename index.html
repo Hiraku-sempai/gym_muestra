@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style/style.css">
+<title>Andy's Gym & Princila's Café — San Marcos, Carazo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<script src="js/java.js"></script>
+
+<!-- ============================================================
+     BOTÓN TOGGLE FLOTANTE
+============================================================ -->
+<button class="page-toggle" onclick="togglePage()" id="toggleBtn">
+  <div class="toggle-pill gym-mode" id="togglePill">
+    <div class="toggle-dot"></div>
+    <span id="toggleText">Ir al Café ☕</span>
+  </div>
+</button>
+
+<!-- ============================================================
+     GYM PAGE
+============================================================ -->
+<div id="gym-page">
+
+  <!-- HERO -->
+  <section class="gym-hero">
+    <div class="gym-hero-bg"></div>
+    <div class="gym-grid-lines"></div>
+    <div class="gym-logo">ANDY'S<br><span>GYM</span></div>
+    <p class="gym-subtitle">San Marcos · Carazo · Nicaragua</p>
+    <p class="gym-tagline">Tu cuerpo es tu proyecto más importante. Empieza hoy.</p>
+    <a href="" target="_blank" class="gym-cta">
+    <button class="gym-cta">Únete Ahora</button>
+    </a>
+    <div class="gym-bar">
+      <div class="gym-stat"><div class="gym-stat-num">200+</div><div class="gym-stat-label">Miembros</div></div>
+      <div class="gym-stat"><div class="gym-stat-num">5+</div><div class="gym-stat-label">Años</div></div>
+      <div class="gym-stat"><div class="gym-stat-num">10+</div><div class="gym-stat-label">Programas</div></div>
+      <div class="gym-stat"><div class="gym-stat-num">6</div><div class="gym-stat-label">Días / semana</div></div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="gym-section">
+    <div class="gym-section-title">NUESTROS<br><span>SERVICIOS</span></div>
+    <div class="gym-accent-line"></div>
+    <div class="gym-services">
+      <div class="gym-service-card">
+        <span class="gym-service-icon">🏋️</span>
+        <div class="gym-service-name">Musculación</div>
+        <p class="gym-service-desc">Equipos modernos para entrenamiento de fuerza y definición muscular.</p>
+      </div>
+      <div class="gym-service-card">
+        <span class="gym-service-icon">🥊</span>
+        <div class="gym-service-name">Boxeo</div>
+        <p class="gym-service-desc">Clases de boxeo y artes marciales para todos los niveles.</p>
+      </div>
+      <div class="gym-service-card">
+        <span class="gym-service-icon">🏃</span>
+        <div class="gym-service-name">Cardio</div>
+        <p class="gym-service-desc">Área de cardio con trotadoras, bicicletas y elípticas de última generación.</p>
+      </div>
+      <div class="gym-service-card">
+        <span class="gym-service-icon">💪</span>
+        <div class="gym-service-name">Entrenamiento Personal</div>
+        <p class="gym-service-desc">Planes personalizados con entrenadores certificados para alcanzar tus metas.</p>
+      </div>
+      <div class="gym-service-card">
+        <span class="gym-service-icon">🧘</span>
+        <div class="gym-service-name">Clases Grupales</div>
+        <p class="gym-service-desc">Aeróbicos, zumba, yoga y más en un ambiente motivador.</p>
+      </div>
+      <div class="gym-service-card">
+        <span class="gym-service-icon">🥗</span>
+        <div class="gym-service-name">Nutrición</div>
+        <p class="gym-service-desc">Asesoría nutricional personalizada para maximizar tus resultados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <div class="gym-features">
+    <div>
+      <div class="gym-feature-heading">FORJA TU<br><em>MEJOR</em><br>VERSIÓN</div>
+      <p style="margin-top:20px;font-size:15px;color:rgba(240,240,240,0.5);line-height:1.8;font-weight:300;max-width:380px">
+        En Andy's Gym creemos que el esfuerzo constante transforma vidas. Contamos con todo lo que necesitas para alcanzar tus objetivos en San Marcos, Carazo.
+      </p>
+    </div>
+    <ul class="gym-features-list">
+      <li>Equipos de última generación</li>
+      <li>Entrenadores certificados</li>
+      <li>Ambiente limpio y seguro</li>
+      <li>Vestuarios y duchas</li>
+      <li>Asesoría personalizada gratuita</li>
+      <li>Membresías flexibles</li>
+      <li>Estacionamiento disponible</li>
+      <li>Música de alto impacto</li>
+    </ul>
+  </div>
+
+  <!-- HORARIOS -->
+  <section class="gym-schedule">
+    <div style="padding-bottom:40px">
+      <div class="gym-section-title">HORARIOS<br><span>DE APERTURA</span></div>
+      <div class="gym-accent-line"></div>
+    </div>
+    <div class="gym-schedule-grid">
+      <div class="gym-day"><div class="gym-day-name">Lunes</div><div class="gym-day-hours">5:00 AM – 9:00 PM</div></div>
+      <div class="gym-day"><div class="gym-day-name">Martes</div><div class="gym-day-hours">5:00 AM – 9:00 PM</div></div>
+      <div class="gym-day"><div class="gym-day-name">Miércoles</div><div class="gym-day-hours">5:00 AM – 9:00 PM</div></div>
+      <div class="gym-day"><div class="gym-day-name">Jueves</div><div class="gym-day-hours">5:00 AM – 9:00 PM</div></div>
+      <div class="gym-day"><div class="gym-day-name">Viernes</div><div class="gym-day-hours">5:00 AM – 9:00 PM</div></div>
+      <div class="gym-day"><div class="gym-day-name">Sábado</div><div class="gym-day-hours">6:00 AM – 3:00 PM</div></div>
+      <div class="gym-day" style="border:1px solid rgba(232,197,83,0.25);background:rgba(232,197,83,0.05)">
+        <div class="gym-day-name">Domingo</div>
+        <div class="gym-day-hours" style="color:rgba(192,57,43,0.7)">Cerrado</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN -->
+  <section class="gym-location">
+    <div class="gym-location-text">
+      <div class="gym-section-title">ENCUÉN<span style="color:var(--gym-accent)">TRANOS</span></div>
+      <div class="gym-accent-line"></div>
+      <div class="gym-address">
+        <strong>📍 Dirección</strong>
+        San Marcos, Carazo<br>Nicaragua
+        <br><br>
+        <strong>📞 Teléfono</strong>
+        Contáctanos para más info
+        <br><br>
+        <strong>📱 Síguenos</strong>
+        @andysgym_sanmarcos
+      </div>
+    </div>
+   <div class="gym-map-wrapper">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3927.4!2d-86.2094848!3d11.9117393!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f7403d35749ed45%3A0xbd5428e709e8daca!2sPriscila's%20Caf%C3%A9!5e0!3m2!1ses!2sni!4v1700000000000!5m2!1ses!2sni"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="gym-footer">
+    <div class="gym-footer-logo">ANDY'S GYM</div>
+    <div class="gym-footer-text">© 2025 Andy's Gym · San Marcos, Carazo · También visítanos en Princila's Café ☕</div>
+  </footer>
+
+</div><!-- /gym-page -->
+
+<!-- ============================================================
+     CAFÉ PAGE
+============================================================ -->
+<div id="cafe-page" class="hidden">
+
+  <!-- HERO -->
+  <section class="cafe-hero">
+    <div class="cafe-circles">
+      <div class="cafe-circle cafe-circle-1"></div>
+      <div class="cafe-circle cafe-circle-2"></div>
+      <div class="cafe-circle cafe-circle-3"></div>
+    </div>
+    <p class="cafe-ornament">✦ ✦ ✦</p>
+    <div class="cafe-logo">Priscila's<br><em>Café</em></div>
+    <p class="cafe-logo-small">Sabor, calidez y buenos momentos</p>
+    <div class="cafe-divider">
+      <div class="cafe-divider-line"></div>
+      <img src="resource/cup-icon.svg" alt="Café" class="cafe-divider-icon">
+      <div class="cafe-divider-line"></div>
+    </div>
+    <p class="cafe-tagline">Cada taza cuenta una historia. Descubre el sabor auténtico de San Marcos.</p>
+    <button class="cafe-cta">Ver Menú</button>
+    <div class="cafe-features-strip">
+      <div class="cafe-feat"><strong>Artesanal</strong>Café</div>
+      <div class="cafe-feat"><strong>Casera</strong>Comida</div>
+      <div class="cafe-feat"><strong>Acogedora</strong>Ambiente</div>
+      <div class="cafe-feat"><strong>Local</strong>San Marcos</div>
+    </div>
+  </section>
+
+  <!-- MENÚ -->
+  <section class="cafe-section">
+    <div class="cafe-section-title">Nuestro<br><em>Menú</em></div>
+    <div class="cafe-accent-line"></div>
+    <div class="cafe-menu-grid">
+      <div class="cafe-menu-card">
+        <img src="resource/coffee.svg" alt="Café de Olla" class="cafe-menu-icon">
+        <div class="cafe-menu-name">Café de Olla</div>
+        <p class="cafe-menu-desc">Preparado de manera tradicional, con canela y piloncillo. El sabor de Nicaragua.</p>
+        <div class="cafe-menu-price">Especial de la casa</div>
+      </div>
+      <div class="cafe-menu-card">
+        <img src="resource/pastry.svg" alt="Repostería Casera" class="cafe-menu-icon">
+        <div class="cafe-menu-name">Repostería Casera</div>
+        <p class="cafe-menu-desc">Panes, rosquillas y pasteles elaborados con recetas tradicionales nicaragüenses.</p>
+        <div class="cafe-menu-price">Horneado diario</div>
+      </div>
+      <div class="cafe-menu-card">
+        <img src="resource/salad.svg" alt="Desayunos" class="cafe-menu-icon">
+        <div class="cafe-menu-name">Desayunos</div>
+        <p class="cafe-menu-desc">Gallo pinto, huevos, queso y tortillas. Un desayuno que te da energía para el día.</p>
+        <div class="cafe-menu-price">Completo y nutritivo</div>
+      </div>
+      <div class="cafe-menu-card">
+        <img src="resource/juice.svg" alt="Jugos Naturales" class="cafe-menu-icon">
+        <div class="cafe-menu-name">Jugos Naturales</div>
+        <p class="cafe-menu-desc">Frescos de frutas de temporada, preparados al momento. Sin artificiales.</p>
+        <div class="cafe-menu-price">100% natural</div>
+      </div>
+      <div class="cafe-menu-card">
+        <img src="resource/lunch.svg" alt="Almuerzo Ejecutivo" class="cafe-menu-icon">
+        <div class="cafe-menu-name">Almuerzo Ejecutivo</div>
+        <p class="cafe-menu-desc">Menú del día con sopa, plato fuerte, postre y bebida. Cambia cada día.</p>
+        <div class="cafe-menu-price">Menú del día</div>
+      </div>
+      <div class="cafe-menu-card">
+        <img src="resource/cake.svg" alt="Postres Artesanales" class="cafe-menu-icon">
+        <div class="cafe-menu-name">Postres Artesanales</div>
+        <p class="cafe-menu-desc">Tres leches, buñuelos y cajetas elaboradas con amor para endulzar tu tarde.</p>
+        <div class="cafe-menu-price">Dulce placer</div>
+      </div>
+      <div class="cafe-menu-card">
+        <img src="resource/phytonutrients_85275.svg" alt="bote de proteina" class="cafe-menu-icon">
+        <div class="cafe-menu-name">Bote de Proteína</div>
+        <p class="cafe-menu-desc">Ideal para complementar tu rutina de ejercicio. Rico en proteínas de alta calidad.</p>
+        <div class="cafe-menu-price">Nutrición deportiva</div>
+      </div>
+      <div class="cafe-menu-card">
+        <img src="resource/food-delivery_2311438.svg" alt="comida rapida" class="cafe-menu-icon">
+        <div class="cafe-menu-name">Comida Rápida</div>
+        <p class="cafe-menu-desc">Hamburguesas, papas fritas y más para esos días que quieres algo delicioso sin complicaciones.</p>
+        <div class="cafe-menu-price">Sabor al instante</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITA -->
+  <div class="cafe-about">
+    <div class="cafe-about-quote">
+      "Un lugar donde el café huele a <em>hogar</em> y cada bocado sabe a tradición nicaragüense."
+    </div>
+    <div class="cafe-about-author">— Princila's Café · San Marcos, Carazo</div>
+  </div>
+
+  <!-- HORARIOS -->
+  <div class="cafe-hours">
+    <div class="cafe-hours-text">
+      <div class="cafe-hours-heading">Abierto<br>con <em>amor</em><br>cada día</div>
+      <p class="cafe-hours-sub">Ven a desayunar, almorzar o simplemente a disfrutar una taza de café en compañía. Siempre hay una mesa esperándote.</p>
+    </div>
+    <div>
+      <div class="cafe-hours-grid">
+        <div class="cafe-hour-row"><span class="cafe-hour-day">Lunes – Viernes</span><span class="cafe-hour-time">6:00 AM – 7:00 PM</span></div>
+        <div class="cafe-hour-row"><span class="cafe-hour-day">Sábado</span><span class="cafe-hour-time">6:00 AM – 5:00 PM</span></div>
+        <div class="cafe-hour-row"><span class="cafe-hour-day">Domingo</span><span class="cafe-hour-time">7:00 AM – 2:00 PM</span></div>
+      </div>
+      <div style="margin-top:28px;padding:20px 24px;background:#fff;border-radius:12px;border:1px solid rgba(139,94,60,0.12)">
+        <p style="font-size:11px;color:rgba(58,42,26,0.5);margin-bottom:4px;letter-spacing:1px;text-transform:uppercase">Ubicación</p>
+        <p style="font-family:'Playfair Display',serif;font-size:18px;color:var(--cafe-text)">San Marcos, Carazo</p>
+        <p style="font-size:13px;color:rgba(58,42,26,0.45);margin-top:4px"><img src="resource/dumbbell-icon.svg" alt="" class="cafe-small-icon">Junto a Andy's Gym</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="cafe-footer">
+    <div class="cafe-footer-logo">Priscila's Café</div>
+    <div class="cafe-footer-text">© 2025 Priscila's Café · San Marcos, Carazo · Hermano negocio de Andy's Gym 🏋️</div>
+    <div class="by">Desarrollado por Malcon vidal <a href="https://github.com/valle" target="_blank">valle</a></div>
+  </footer>
+
+</div><!-- /cafe-page -->
+
+
+</body>
+</html>

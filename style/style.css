@@ -1,0 +1,432 @@
+ /* ============================================================
+     RESET & VARIABLES
+  ============================================================ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gym-bg: #0a0a0a;
+    --gym-accent: #e8c553;
+    --gym-red: #c0392b;
+    --gym-text: #f0f0f0;
+    --cafe-bg: #faf5ee;
+    --cafe-accent: #8b5e3c;
+    --cafe-rose: #e8a598;
+    --cafe-cream: #f5e6d3;
+    --cafe-text: #3a2a1a;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; overflow-x: hidden; background: #0a0a0a; color: #f0f0f0; }
+
+  /* ============================================================
+     TOGGLE BUTTON (flotante)
+  ============================================================ */
+  .page-toggle {
+    position: fixed; top: 20px; right: 20px; z-index: 9999;
+    background: transparent; border: none; cursor: pointer;
+  }
+  .toggle-pill {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 18px; border-radius: 50px;
+    font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+  .toggle-pill.gym-mode  { background: rgba(232, 197, 83, 0.15); color: #e8c553; }
+  .toggle-pill.cafe-mode { background: rgba(139, 94, 60, 0.15);  color: #8b5e3c; border-color: rgba(139,94,60,0.3); }
+  .toggle-dot { width: 8px; height: 8px; border-radius: 50%; transition: background 0.4s; }
+  .gym-mode  .toggle-dot { background: #e8c553; }
+  .cafe-mode .toggle-dot { background: #8b5e3c; }
+
+  /* ============================================================
+     GYM PAGE — contenedor
+  ============================================================ */
+  #gym-page {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    overflow-y: auto;
+    transition: opacity 0.7s cubic-bezier(0.23,1,0.32,1),
+                transform 0.7s cubic-bezier(0.23,1,0.32,1);
+    background: var(--gym-bg);
+  }
+  #gym-page.hidden { opacity: 0; transform: translateX(-60px); pointer-events: none; }
+
+  /* --- Hero Gym --- */
+  .gym-hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center; padding: 60px 20px;
+    position: relative; overflow: hidden;
+  }
+  .gym-hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(192,57,43,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(232,197,83,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .gym-grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(232,197,83,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,197,83,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .gym-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 18vw, 180px);
+    line-height: 0.85; letter-spacing: 2px;
+    color: var(--gym-text);
+    position: relative; z-index: 1;
+    animation: gymFadeUp 1s cubic-bezier(0.23,1,0.32,1) forwards;
+    opacity: 0; transform: translateY(40px);
+  }
+  .gym-logo span { color: var(--gym-accent); }
+
+  .gym-subtitle {
+    font-size: clamp(12px, 2vw, 15px);
+    letter-spacing: 8px; text-transform: uppercase;
+    color: rgba(232,197,83,0.7); margin-top: 16px;
+    animation: gymFadeUp 1s 0.2s cubic-bezier(0.23,1,0.32,1) forwards;
+    opacity: 0; transform: translateY(20px);
+    position: relative; z-index: 1;
+  }
+  .gym-tagline {
+    font-size: clamp(14px, 3vw, 20px);
+    color: rgba(240,240,240,0.6); max-width: 420px;
+    margin: 24px auto 0; line-height: 1.7; font-weight: 300;
+    animation: gymFadeUp 1s 0.35s cubic-bezier(0.23,1,0.32,1) forwards;
+    opacity: 0; transform: translateY(20px);
+    position: relative; z-index: 1;
+  }
+  .gym-cta {
+    display: inline-block; margin-top: 40px;
+    padding: 14px 40px;
+    background: var(--gym-accent); color: #0a0a0a;
+    font-family: 'Outfit', sans-serif; font-weight: 700;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: all 0.3s;
+    animation: gymFadeUp 1s 0.5s cubic-bezier(0.23,1,0.32,1) forwards;
+    opacity: 0; transform: translateY(20px);
+    position: relative; z-index: 1;
+    border: none; cursor: pointer;
+  }
+  .gym-cta:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(232,197,83,0.3); }
+
+  .gym-bar {
+    display: flex; justify-content: center;
+    margin-top: 56px;
+    animation: gymFadeUp 1s 0.6s cubic-bezier(0.23,1,0.32,1) forwards;
+    opacity: 0; position: relative; z-index: 1;
+  }
+  .gym-stat {
+    padding: 20px 40px;
+    border-right: 1px solid rgba(232,197,83,0.15);
+    text-align: center;
+  }
+  .gym-stat:last-child { border-right: none; }
+  .gym-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; color: var(--gym-accent); line-height: 1;
+  }
+  .gym-stat-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(240,240,240,0.4); margin-top: 4px;
+  }
+
+  /* --- Secciones generales Gym --- */
+  .gym-section { padding: 90px 40px; }
+  .gym-section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 8vw, 72px);
+    letter-spacing: 2px; margin-bottom: 12px;
+  }
+  .gym-section-title span { color: var(--gym-accent); }
+  .gym-accent-line { width: 60px; height: 3px; background: var(--gym-accent); margin-bottom: 48px; }
+
+  /* --- Servicios --- */
+  .gym-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+  }
+  .gym-service-card {
+    background: rgba(255,255,255,0.03);
+    padding: 40px 32px;
+    border: 1px solid rgba(232,197,83,0.08);
+    transition: all 0.4s;
+    position: relative; overflow: hidden; cursor: default;
+  }
+  .gym-service-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--gym-accent);
+    transition: width 0.4s;
+  }
+  .gym-service-card:hover::before { width: 100%; }
+  .gym-service-card:hover { background: rgba(232,197,83,0.05); }
+  .gym-service-icon {
+    font-size: 32px; margin-bottom: 20px; display: block;
+    filter: grayscale(1) brightness(2); transition: filter 0.3s;
+  }
+  .gym-service-card:hover .gym-service-icon { filter: none; }
+  .gym-service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .gym-service-desc { font-size: 13px; color: rgba(240,240,240,0.5); line-height: 1.7; font-weight: 300; }
+
+  /* --- Features --- */
+  .gym-features {
+    background: rgba(232,197,83,0.05);
+    padding: 80px 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: center;
+  }
+  .gym-features-list { list-style: none; }
+  .gym-features-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(232,197,83,0.1);
+    display: flex; align-items: center; gap: 14px;
+    font-size: 15px; color: rgba(240,240,240,0.8);
+  }
+  .gym-features-list li::before { content: '◆'; color: var(--gym-accent); font-size: 8px; flex-shrink: 0; }
+  .gym-feature-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 58px); letter-spacing: 2px; line-height: 1;
+  }
+  .gym-feature-heading em { color: var(--gym-accent); font-style: normal; }
+
+  /* --- Horarios Gym --- */
+  .gym-schedule { background: #0d0d0d; padding: 80px 40px; }
+  .gym-schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 2px;
+  }
+  .gym-day {
+    background: rgba(255,255,255,0.02);
+    padding: 28px 20px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .gym-day-name { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; color: var(--gym-accent); }
+  .gym-day-hours { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 6px; }
+
+  /* --- Ubicación Gym --- */
+  .gym-location {
+    padding: 80px 40px;
+    display: flex; align-items: center; gap: 60px; flex-wrap: wrap;
+  }
+  .gym-location-text { flex: 1; min-width: 260px; }
+  .gym-address { font-size: 15px; color: rgba(240,240,240,0.6); line-height: 2; }
+  .gym-address strong { color: var(--gym-accent); display: block; font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; }
+  .gym-map-wrapper {
+  flex: 1; min-width: 260px; height: 320px;
+  border: 1px solid rgba(232,197,83,0.2);
+  border-radius: 4px; overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+}
+.gym-map-wrapper iframe {
+  width: 100%; height: 100%; border: none;
+  filter: grayscale(1) invert(0.9) contrast(0.85) brightness(0.8) sepia(0.2);
+  transition: filter 0.4s;
+}
+.gym-map-wrapper:hover iframe {
+  filter: grayscale(0) invert(0) contrast(1) brightness(1) sepia(0);
+}
+  .gym-map-placeholder p { font-size: 13px; color: rgba(232,197,83,0.5); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* --- Footer Gym --- */
+  .gym-footer { padding: 40px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; }
+  .gym-footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: rgba(255,255,255,0.15); margin-bottom: 8px; }
+  .gym-footer-text { font-size: 12px; color: rgba(255,255,255,0.2); letter-spacing: 2px; }
+
+  /* ============================================================
+     CAFÉ PAGE — contenedor
+  ============================================================ */
+  #cafe-page {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    overflow-y: auto;
+    transition: opacity 0.7s cubic-bezier(0.23,1,0.32,1),
+                transform 0.7s cubic-bezier(0.23,1,0.32,1);
+    background: var(--cafe-bg); color: var(--cafe-text);
+  }
+  #cafe-page.hidden { opacity: 0; transform: translateX(60px); pointer-events: none; }
+
+  /* --- Hero Café --- */
+  .cafe-hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center; padding: 60px 20px;
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #fdf6ec 0%, #f5e6d3 100%);
+  }
+  .cafe-circles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .cafe-circle { position: absolute; border-radius: 50%; animation: floatCircle 8s ease-in-out infinite; }
+  .cafe-circle-1 { width: 300px; height: 300px; top: -80px;  right: -60px; background: rgba(232,165,152,0.15); animation-delay: 0s; }
+  .cafe-circle-2 { width: 200px; height: 200px; bottom: -40px; left: -40px;  background: rgba(139,94,60,0.08);   animation-delay: 3s; }
+  .cafe-circle-3 { width: 150px; height: 150px; top: 40%;    left: 10%;    background: rgba(232,165,152,0.10);  animation-delay: 1.5s; }
+
+  .cafe-ornament {
+    font-size: 28px; color: rgba(139,94,60,0.35);
+    letter-spacing: 16px; margin-bottom: 20px;
+    animation: cafeFadeUp 1s cubic-bezier(0.23,1,0.32,1) forwards;
+    opacity: 0;
+  }
+  .cafe-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 14vw, 130px);
+    line-height: 0.9; color: var(--cafe-text);
+    position: relative; z-index: 1;
+    animation: cafeFadeUp 1s 0.15s cubic-bezier(0.23,1,0.32,1) forwards;
+    opacity: 0; transform: translateY(30px);
+  }
+  .cafe-logo em { color: var(--cafe-accent); font-style: italic; }
+  .cafe-logo-small {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: clamp(16px, 3vw, 24px); color: var(--cafe-accent); margin-top: 8px;
+    animation: cafeFadeUp 1s 0.3s cubic-bezier(0.23,1,0.32,1) forwards; opacity: 0;
+  }
+  .cafe-divider {
+    display: flex; align-items: center; gap: 16px;
+    margin: 28px auto; width: fit-content;
+    animation: cafeFadeUp 1s 0.4s cubic-bezier(0.23,1,0.32,1) forwards; opacity: 0;
+  }
+  .cafe-divider-line { width: 80px; height: 1px; background: rgba(139,94,60,0.3); }
+  .cafe-divider-icon { color: var(--cafe-accent); font-size: 18px; }
+  .cafe-tagline {
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: rgba(58,42,26,0.6); max-width: 380px; line-height: 1.8; font-weight: 300;
+    animation: cafeFadeUp 1s 0.5s cubic-bezier(0.23,1,0.32,1) forwards; opacity: 0;
+  }
+  .cafe-cta {
+    display: inline-block; margin-top: 40px;
+    padding: 14px 44px;
+    background: var(--cafe-accent); color: #fff;
+    font-family: 'Outfit', sans-serif; font-weight: 600;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; border-radius: 40px;
+    transition: all 0.3s;
+    animation: cafeFadeUp 1s 0.65s cubic-bezier(0.23,1,0.32,1) forwards; opacity: 0;
+    border: none; cursor: pointer;
+  }
+  .cafe-cta:hover { background: var(--cafe-text); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(139,94,60,0.25); }
+
+  .cafe-features-strip {
+    display: flex; justify-content: center; flex-wrap: wrap;
+    margin-top: 56px;
+    animation: cafeFadeUp 1s 0.75s cubic-bezier(0.23,1,0.32,1) forwards; opacity: 0;
+  }
+  .cafe-feat {
+    padding: 18px 36px;
+    border-right: 1px solid rgba(139,94,60,0.15);
+    text-align: center;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(58,42,26,0.5);
+  }
+  .cafe-feat:last-child { border-right: none; }
+  .cafe-feat strong {
+    display: block; font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--cafe-accent);
+    font-style: italic; font-weight: 400;
+    letter-spacing: 0; text-transform: none;
+  }
+
+  /* --- Secciones Café --- */
+  .cafe-section     { padding: 90px 40px; background: var(--cafe-bg); }
+  .cafe-section-alt { padding: 90px 40px; background: var(--cafe-cream); }
+  .cafe-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 62px);
+    margin-bottom: 8px; color: var(--cafe-text);
+  }
+  .cafe-section-title em { color: var(--cafe-accent); }
+  .cafe-accent-line { width: 50px; height: 2px; background: var(--cafe-accent); margin-bottom: 48px; border-radius: 1px; }
+
+  /* --- Menú --- */
+  .cafe-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .cafe-menu-card {
+    background: #fff; border-radius: 16px; padding: 32px;
+    border: 1px solid rgba(139,94,60,0.1);
+    transition: all 0.4s; position: relative; overflow: hidden;
+  }
+  .cafe-menu-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--cafe-rose), var(--cafe-accent));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+  }
+  .cafe-menu-card:hover::before { transform: scaleX(1); }
+  .cafe-menu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(139,94,60,0.1); }
+  .cafe-menu-icon { width: 64px; height: 64px; margin-bottom: 18px; display: block; object-fit: contain; }
+  .cafe-divider-icon { width: 28px; height: auto; }
+  .cafe-small-icon { width: 16px; height: 16px; vertical-align: middle; margin-right: 8px; }
+  .cafe-menu-name { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 6px; color: var(--cafe-text); }
+  .cafe-menu-desc { font-size: 13px; color: rgba(58,42,26,0.55); line-height: 1.7; font-weight: 300; }
+  .cafe-menu-price { margin-top: 16px; font-family: 'Playfair Display', serif; font-size: 18px; color: var(--cafe-accent); font-style: italic;
+ }
+
+  /* --- Cita --- */
+  .cafe-about { padding: 80px 40px; background: var(--cafe-text); text-align: center; }
+  .cafe-about-quote {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: clamp(22px, 4vw, 40px);
+    max-width: 640px; margin: 0 auto; line-height: 1.5;
+    color: rgba(255,255,255,0.9);
+  }
+  .cafe-about-quote em { color: var(--cafe-rose); }
+  .cafe-about-author { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-top: 24px; }
+
+  /* --- Horarios Café --- */
+  .cafe-hours {
+    padding: 80px 40px; background: var(--cafe-cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .cafe-hours-grid { display: flex; flex-direction: column; }
+  .cafe-hour-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid rgba(139,94,60,0.12); font-size: 14px;
+  }
+  .cafe-hour-day { color: rgba(58,42,26,0.6); font-weight: 500; }
+  .cafe-hour-time { color: var(--cafe-accent); font-family: 'Playfair Display', serif; font-style: italic; }
+  .cafe-hours-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 54px);
+    color: var(--cafe-text); line-height: 1.1; margin-bottom: 16px;
+  }
+  .cafe-hours-heading em { color: var(--cafe-accent); }
+  .cafe-hours-sub { font-size: 15px; color: rgba(58,42,26,0.55); font-weight: 300; line-height: 1.8; }
+
+  /* --- Footer Café --- */
+  .cafe-footer { padding: 40px; border-top: 1px solid rgba(139,94,60,0.12); text-align: center; background: var(--cafe-bg); }
+  .cafe-footer-logo { font-family: 'Playfair Display', serif; font-style: italic; font-size: 28px; color: rgba(58,42,26,0.2); margin-bottom: 8px; }
+  .cafe-footer-text { font-size: 12px; color: rgba(58,42,26,0.3); letter-spacing: 2px; }
+  .cafe-footer .by { margin-top: 12px; font-size: 10px; color: rgba(58,42,26,0.4);}
+
+  /* ============================================================
+     ANIMACIONES
+  ============================================================ */
+  @keyframes gymFadeUp  { to { opacity: 1; transform: translateY(0); } }
+  @keyframes cafeFadeUp { to { opacity: 1; transform: translateY(0); } }
+  @keyframes floatCircle {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-20px); }
+  }
+
+  /* ============================================================
+     RESPONSIVE
+  ============================================================ */
+  @media (max-width: 640px) {
+    .gym-features, .gym-location, .cafe-hours { grid-template-columns: 1fr; }
+    .gym-stat  { padding: 16px 20px; }
+    .cafe-feat { padding: 14px 18px; }
+  }
